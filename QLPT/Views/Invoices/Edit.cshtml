@@ -1,0 +1,53 @@
+@model QLPT.Models.Invoice
+@{
+    ViewData["Title"] = "Sửa hóa đơn";
+    ViewBag.HideFooter = true;
+}
+
+<div class="grid" style="gap:20px; max-width:820px;">
+    <h1 class="title">Sửa hóa đơn</h1>
+    <div class="card">
+        <form class="form" asp-action="Edit" asp-route-id="@Model.Id" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="grid" style="grid-template-columns: repeat(3,1fr); gap:12px;">
+                <div class="field">
+                    <label>Phòng</label>
+                    <div class="control">
+                        <input value="@Model.Room?.Code" disabled />
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Tháng</label>
+                    <div class="control">
+                        <input asp-for="BillingMonth" type="number" min="1" max="12" />
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Năm</label>
+                    <div class="control">
+                        <input asp-for="BillingYear" type="number" min="2000" max="2100" />
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Điện (kWh)</label>
+                    <div class="control">
+                        <input asp-for="ElectricityUsed" type="number" min="0" />
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Nước (m³)</label>
+                    <div class="control">
+                        <input asp-for="WaterUsed" type="number" min="0" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn primary" type="submit">Lưu</button>
+                <a class="btn" asp-action="Index">Hủy</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+

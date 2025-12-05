@@ -1,0 +1,132 @@
+@model IEnumerable<QLPT.Models.RentalContract>
+@{
+    ViewData["Title"] = "Quản lý Hợp đồng";
+    ViewBag.HideFooter = true;
+}
+
+<div class="grid" style="gap:20px;">
+    <div class="grid" style="grid-template-columns: 1fr auto; gap: 12px; align-items: center;">
+		<h1 class="title">Quản lý Hợp đồng</h1>
+        @{ var role = Context.Session.Get<string>("role"); }
+        @if (role == "Admin" || role == "Landlord")
+        {
+            <div class="grid" style="grid-auto-flow: column; gap: 10px;">
+                <a class="btn" asp-action="Create">Tạo hợp đồng mới</a>
+                <button class="btn primary" type="button" onclick="openModal('modal-reading')">Ghi chỉ số &amp; Tạo hóa đơn</button>
+            </div>
+        }
+	</div>
+
+	<div class="card">
+		<div class="grid cols-4">
+			<div class="stat"><div><div class="hint">Hợp đồng hoạt động</div><div class="value">@ViewBag.ActiveContracts</div></div></div>
+			<div class="stat"><div><div class="hint">Khách thuê</div><div class="value">@ViewBag.TotalTenants</div></div></div>
+		</div>
+	</div>
+
+	<div class="grid" style="grid-template-columns: 280px 1fr; gap: 12px; align-items: center;">
+		<div class="field" style="margin:0;">
+			<label for="contractSearch">Tìm kiếm Mã HĐ</label>
+			<div class="control">
+				<span class="icon">🔎</span>
+				<input id="contractSearch" type="text" placeholder="tìm kiếm" />
+			</div>
+		</div>
+	</div>
+
+	<table class="table" id="contractsTable">
+		<thead>
+			<tr>
+				<th>Mã HĐ</th>
+				<th>Khách thuê</th>
+				<th>Phòng</th>
+				<th>Ngày bắt đầu</th>
+				<th>Ngày kết thúc</th>
+				<th style="width:220px"></th>
+			</tr>
+		</thead>
+		<tbody>
+		@foreach (var c in Model)
+		{
+			<tr>
+				<td class="code">@("P." + c.RoomId + "-C")</td>
+				<td>@c.Tenant?.FullName</td>
+				<td>@c.Room?.Code</td>
+				<td>@c.StartDate.ToString("dd/MM/yyyy")</td>
+				<td>@c.EndDate.ToString("dd/MM/yyyy")</td>
+                <td>
+                    @{ var role2 = Context.Session.Get<string>("role"); }
+                    @if (role2 == "Admin" || role2 == "Landlord")
+                    {
+                        <a class="btn edit" asp-action="Edit" asp-route-id="@c.Id">Sửa</a>
+                        <a class="btn danger" style="margin-left:10px;" asp-action="Delete" asp-route-id="@c.Id" data-confirm="@($"Bạn có muốn xóa hợp đồng này không [{"P." + c.RoomId + "-C"}]?")">Xóa</a>
+                    }
+                    else
+                    {
+                        <a class="btn" asp-action="Details" asp-route-id="@c.Id">Xem hợp đồng</a>
+                    }
+                </td>
+			</tr>
+		}
+		</tbody>
+	</table>
+</div>
+
+<!-- Modal: Ghi chỉ số & Tạo hóa đơn -->
+<div id="modal-reading" class="modal hidden" aria-hidden="true">
+    <div class="overlay" data-close="modal-reading"></div>
+    <div class="dialog">
+		<div class="dialog-header">
+			<h3 class="title" style="margin:0;">Ghi chỉ số &amp; Tạo hóa đơn</h3>
+            <button class="close-btn" type="button" data-close="modal-reading">✕</button>
+		</div>
+        <form class="form" asp-controller="Invoices" asp-action="CreateQuick" method="post">
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div class="field">
+                    <label>Phòng</label>
+                    <div class="control"><select id="roomSelect" name="roomId" asp-items="ViewBag.RoomId"></select></div>
+                </div>
+                <div class="field">
+                    <label>Hợp đồng (tuỳ chọn)</label>
+                    <div class="control"><select id="contractSelect" name="contractId"><option value="">-- Chọn hợp đồng --</option></select></div>
+                </div>
+            </div>
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div class="field">
+                    <label>Điện (kWh)</label>
+                    <div class="control"><input id="elecUsed" name="electricityUsed" type="number" value="150" /></div>
+                </div>
+                <div class="field">
+                    <label>Nước (m³)</label>
+                    <div class="control"><input id="waterUsed" name="waterUsed" type="number" value="8" /></div>
+                </div>
+            </div>
+            <div class="alert warn">Kết quả ước tính: <strong id="billTotal">0đ</strong></div>
+            <div class="form-actions">
+                <button class="btn primary" type="submit">Gửi &amp; Tạo</button>
+                <button class="btn" type="button" data-close="modal-reading">Hủy</button>
+            </div>
+        </form>
+	</div>
+</div>
+
+<script>
+bindReadingCalc('elecUsed','waterUsed','billTotal', 3500, 7000);
+// Load active contracts by room
+document.getElementById('roomSelect')?.addEventListener('change', async function() {
+    const roomId = this.value;
+    const resp = await fetch(`/Contracts/ActiveByRoom?roomId=${roomId}`);
+    const items = await resp.json();
+    const sel = document.getElementById('contractSelect');
+    if (!sel) return;
+    sel.innerHTML = '<option value="">-- Chọn hợp đồng --</option>';
+    for (const c of items) {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = `${c.id} - ${c.tenant} (${new Date(c.startDate).toLocaleDateString('vi-VN')} → ${new Date(c.endDate).toLocaleDateString('vi-VN')})`;
+        sel.appendChild(opt);
+    }
+});
+</script>
+
+

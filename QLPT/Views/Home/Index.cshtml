@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "Bảng điều khiển";
+    ViewBag.HideFooter = true;
+}
+
+<div class="grid" style="grid-template-columns: 1.5fr .5fr; gap: 20px;">
+	<div class="grid" style="gap: 20px;">
+		<div class="alert warn">
+			<span>🔔</span>
+			<div>5 Hợp đồng sắp hết hạn trong 30 ngày tới.</div>
+		</div>
+		<div class="grid cols-4">
+			<div class="card stat">
+				<div>
+					<div class="hint">Tổng số phòng</div>
+					<div class="value">@ViewBag.TotalRooms</div>
+				</div>
+				<div class="hint">@ViewBag.RentedRooms đã thuê, @ViewBag.VacantRooms trống</div>
+			</div>
+			<div class="card stat">
+				<div>
+					<div class="hint">Doanh thu dự kiến</div>
+					<div class="value" style="color: var(--green);">@String.Format("{0:N0}đ", ViewBag.EstimatedRevenue ?? 0M)</div>
+				</div>
+				<div class="hint">Tháng này</div>
+			</div>
+			<div class="card stat">
+				<div>
+					<div class="hint">Hợp đồng hoạt động</div>
+					<div class="value">@ViewBag.ActiveContracts</div>
+				</div>
+			</div>
+			<div class="card stat">
+				<div>
+					<div class="hint">Khách thuê</div>
+					<div class="value">@ViewBag.TotalTenants</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="card hi">
+			<h3 class="title">Tổng quan nhanh</h3>
+			<div class="muted">Biểu đồ doanh thu 6 tháng gần nhất</div>
+			<div style="height:180px; margin-top:12px; background: repeating-linear-gradient(90deg, #f3f4f6, #f3f4f6 40px, #eef2ff 40px, #eef2ff 80px); border-radius: 12px; border: 1px solid var(--border);"></div>
+		</div>
+	</div>
+	<div class="grid" style="gap: 20px;">
+		<div class="card">
+			<h3 class="title">Hành động nhanh</h3>
+			<div class="grid" style="gap:10px;">
+				<a class="btn primary" asp-controller="Rooms" asp-action="Create">Thêm phòng mới</a>
+				<a class="btn" asp-controller="Contracts" asp-action="Create">Tạo hợp đồng mới</a>
+				<a class="btn" asp-controller="Invoices" asp-action="Index">Xem hóa đơn</a>
+			</div>
+		</div>
+		<div class="card">
+			<h3 class="title">Tin mới</h3>
+			<p class="muted">3 Phòng đang trống. Đăng tin ngay!</p>
+		</div>
+	</div>
+</div>

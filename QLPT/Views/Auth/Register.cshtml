@@ -1,0 +1,64 @@
+@{
+	ViewData["Title"] = "Đăng ký";
+}
+
+<div class="split">
+	<div class="illustration">
+		<div class="badge">Phòng Trọ Cô Linh</div>
+	</div>
+	<div class="panel">
+		<h1 class="title">Tạo tài khoản mới</h1>
+		<p class="muted">Điền thông tin để bắt đầu</p>
+		<form class="form" asp-controller="Auth" asp-action="Register" method="post">
+    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="field">
+            <label for="username">Tên đăng nhập</label>
+            <div class="control">
+                <span class="icon">👤</span>
+                <input id="username" name="username" placeholder="Nhập tên đăng nhập" required />
+            </div>
+        </div>
+        <div class="field">
+            <label for="email">Email</label>
+            <div class="control">
+                <span class="icon">📧</span>
+                <input id="email" name="email" type="email" placeholder="you@example.com" required pattern=".*@@.*" title="Email phải chứa ký tự @@" />
+            </div>
+        </div>
+    </div>
+    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="field">
+            <label for="phone">Số điện thoại</label>
+            <div class="control">
+                <span class="icon">📞</span>
+                <input id="phone" name="phone" placeholder="09xxxxxxxx" />
+            </div>
+        </div>
+        <div class="field">
+            <label for="password">Mật khẩu</label>
+            <div class="control">
+                <span class="icon">🔒</span>
+                <input id="password" name="password" type="password" placeholder="Nhập mật khẩu" required />
+            </div>
+        </div>
+    </div>
+    <div class="field">
+        <label for="confirmPassword">Xác nhận mật khẩu</label>
+        <div class="control">
+            <span class="icon">✅</span>
+            <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Nhập lại mật khẩu" required />
+        </div>
+    </div>
+			<div class="form-actions">
+				<button class="btn primary" type="submit">Đăng ký</button>
+				<a class="btn" asp-controller="Auth" asp-action="Login">Quay lại đăng nhập</a>
+			</div>
+			@if (!ViewData.ModelState.IsValid)
+			{
+				<div class="alert warn">@string.Join("; ", ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage))</div>
+			}
+		</form>
+	</div>
+</div>
+
+

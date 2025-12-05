@@ -1,0 +1,43 @@
+@model QLPT.Models.Tenant
+@{
+	ViewData["Title"] = "Thêm khách thuê";
+}
+
+<div class="grid" style="gap:20px; max-width:720px;">
+	<h1 class="title">Thêm khách thuê</h1>
+	<div class="card">
+		<form class="form" asp-action="Create" method="post">
+			<div class="field">
+				<label for="FullName">Họ tên</label>
+				<div class="control"><input asp-for="FullName" /></div>
+				<span asp-validation-for="FullName" class="muted"></span>
+			</div>
+			<div class="field">
+				<label for="Email">Email</label>
+				<div class="control"><input asp-for="Email" /></div>
+				<span asp-validation-for="Email" class="muted"></span>
+			</div>
+			<div class="field">
+				<label for="Phone">Điện thoại</label>
+				<div class="control"><input asp-for="Phone" /></div>
+			</div>
+			<div class="form-actions">
+				<button class="btn primary" type="submit">Lưu &amp; Đóng</button>
+				<a class="btn" asp-action="Index">Hủy</a>
+			</div>
+		</form>
+	</div>
+</div>
+
+@section Scripts{
+	<partial name="_ValidationScriptsPartial" />
+}
+
+
+
+
+
+
+
+
+

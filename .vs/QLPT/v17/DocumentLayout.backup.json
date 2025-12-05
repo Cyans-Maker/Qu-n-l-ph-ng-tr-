@@ -1,0 +1,151 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Cua Bao\\document\\C\u002B\u002B\\Important\\QLPT\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{97DC9E5D-BFB4-40E8-A878-02DE048B3A54}|QLPT\\QLPT.csproj|c:\\cua bao\\document\\c\u002B\u002B\\important\\qlpt\\qlpt\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{97DC9E5D-BFB4-40E8-A878-02DE048B3A54}|QLPT\\QLPT.csproj|solutionrelative:qlpt\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{97DC9E5D-BFB4-40E8-A878-02DE048B3A54}|QLPT\\QLPT.csproj|c:\\cua bao\\document\\c\u002B\u002B\\important\\qlpt\\qlpt\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{97DC9E5D-BFB4-40E8-A878-02DE048B3A54}|QLPT\\QLPT.csproj|solutionrelative:qlpt\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{97DC9E5D-BFB4-40E8-A878-02DE048B3A54}|QLPT\\QLPT.csproj|c:\\cua bao\\document\\c\u002B\u002B\\important\\qlpt\\qlpt\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{97DC9E5D-BFB4-40E8-A878-02DE048B3A54}|QLPT\\QLPT.csproj|solutionrelative:qlpt\\views\\auth\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{97DC9E5D-BFB4-40E8-A878-02DE048B3A54}|QLPT\\QLPT.csproj|c:\\cua bao\\document\\c\u002B\u002B\\important\\qlpt\\qlpt\\views\\contracts\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{97DC9E5D-BFB4-40E8-A878-02DE048B3A54}|QLPT\\QLPT.csproj|solutionrelative:qlpt\\views\\contracts\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{97DC9E5D-BFB4-40E8-A878-02DE048B3A54}|QLPT\\QLPT.csproj|c:\\cua bao\\document\\c\u002B\u002B\\important\\qlpt\\qlpt\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{97DC9E5D-BFB4-40E8-A878-02DE048B3A54}|QLPT\\QLPT.csproj|solutionrelative:qlpt\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{97DC9E5D-BFB4-40E8-A878-02DE048B3A54}|QLPT\\QLPT.csproj|c:\\cua bao\\document\\c\u002B\u002B\\important\\qlpt\\qlpt\\views\\contracts\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{97DC9E5D-BFB4-40E8-A878-02DE048B3A54}|QLPT\\QLPT.csproj|solutionrelative:qlpt\\views\\contracts\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{97DC9E5D-BFB4-40E8-A878-02DE048B3A54}|QLPT\\QLPT.csproj|c:\\cua bao\\document\\c\u002B\u002B\\important\\qlpt\\qlpt\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{97DC9E5D-BFB4-40E8-A878-02DE048B3A54}|QLPT\\QLPT.csproj|solutionrelative:qlpt\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 105,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 177,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{fbcae063-e2c0-4ab1-a516-996ea3dafb72}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Cua Bao\\document\\C\u002B\u002B\\Important\\QLPT\\QLPT\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "QLPT\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Cua Bao\\document\\C\u002B\u002B\\Important\\QLPT\\QLPT\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "QLPT\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAABSAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-21T20:58:06.955Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Cua Bao\\document\\C\u002B\u002B\\Important\\QLPT\\QLPT\\Views\\Contracts\\Create.cshtml",
+              "RelativeDocumentMoniker": "QLPT\\Views\\Contracts\\Create.cshtml",
+              "ToolTip": "C:\\Cua Bao\\document\\C\u002B\u002B\\Important\\QLPT\\QLPT\\Views\\Contracts\\Create.cshtml",
+              "RelativeToolTip": "QLPT\\Views\\Contracts\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-21T20:57:24.391Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Cua Bao\\document\\C\u002B\u002B\\Important\\QLPT\\QLPT\\Views\\Auth\\Login.cshtml",
+              "RelativeDocumentMoniker": "QLPT\\Views\\Auth\\Login.cshtml",
+              "ToolTip": "C:\\Cua Bao\\document\\C\u002B\u002B\\Important\\QLPT\\QLPT\\Views\\Auth\\Login.cshtml",
+              "RelativeToolTip": "QLPT\\Views\\Auth\\Login.cshtml",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAkwBcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-21T20:56:34.222Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Cua Bao\\document\\C\u002B\u002B\\Important\\QLPT\\QLPT\\Views\\Contracts\\Index.cshtml",
+              "RelativeDocumentMoniker": "QLPT\\Views\\Contracts\\Index.cshtml",
+              "ToolTip": "C:\\Cua Bao\\document\\C\u002B\u002B\\Important\\QLPT\\QLPT\\Views\\Contracts\\Index.cshtml",
+              "RelativeToolTip": "QLPT\\Views\\Contracts\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-21T20:56:16.365Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Cua Bao\\document\\C\u002B\u002B\\Important\\QLPT\\QLPT\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "QLPT\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Cua Bao\\document\\C\u002B\u002B\\Important\\QLPT\\QLPT\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "QLPT\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAAAD8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-10-21T20:41:55.704Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Cua Bao\\document\\C\u002B\u002B\\Important\\QLPT\\QLPT\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "QLPT\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Cua Bao\\document\\C\u002B\u002B\\Important\\QLPT\\QLPT\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "QLPT\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-21T20:37:56.448Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Cua Bao\\document\\C\u002B\u002B\\Important\\QLPT\\QLPT\\appsettings.json",
+              "RelativeDocumentMoniker": "QLPT\\appsettings.json",
+              "ToolTip": "C:\\Cua Bao\\document\\C\u002B\u002B\\Important\\QLPT\\QLPT\\appsettings.json",
+              "RelativeToolTip": "QLPT\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-10-21T15:48:18.174Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

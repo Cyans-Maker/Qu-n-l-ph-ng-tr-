@@ -1,0 +1,111 @@
+@model QLPT.Models.Room
+@{
+	ViewData["Title"] = "Thêm phòng";
+}
+
+<div class="grid" style="gap:20px; max-width:960px;">
+    <h1 class="title">Thêm phòng mới</h1>
+    <div class="card">
+        <form class="form" asp-action="Create" method="post" enctype="multipart/form-data">
+            <div class="grid" style="grid-template-columns: repeat(4, 1fr); gap: 12px;">
+                <div class="field">
+                    <label for="Code">Mã phòng</label>
+                    <div class="control"><input asp-for="Code" placeholder="P.101" /></div>
+                    <span asp-validation-for="Code" class="muted"></span>
+                </div>
+                <div class="field">
+                    <label for="Name">Tên phòng</label>
+                    <div class="control"><input asp-for="Name" placeholder="Tên phòng" /></div>
+                    <span asp-validation-for="Name" class="muted"></span>
+                </div>
+                <div class="field">
+                    <label for="AreaSquareMeters">Diện tích (m²)</label>
+                    <div class="control"><input asp-for="AreaSquareMeters" type="number" step="0.1" placeholder="20" /></div>
+                </div>
+                <div class="field">
+                    <label for="BaseMonthlyRent">Giá thuê cơ bản</label>
+                    <div class="control"><input asp-for="BaseMonthlyRent" type="number" step="1000" placeholder="1500000" /></div>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Hình ảnh phòng (Tối đa 5 ảnh)</label>
+                <div id="room-drop-create" class="uploader" tabindex="0">
+                    <div class="hint">📷 Kéo & thả ảnh vào đây hoặc bấm để chọn</div>
+                    <input id="room-photos-create" name="photos" type="file" accept="image/*" multiple hidden />
+                </div>
+                <div id="room-photos-preview-create" class="thumbs"></div>
+            </div>
+
+            <div class="field">
+                <label>Ghi chú</label>
+                <div class="control">
+                    <textarea name="notes" rows="3" placeholder="Nhập các ghi chú về tiện ích, nội thất..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions" style="justify-content:flex-start; gap:12px;">
+                <button class="btn primary" type="submit">Lưu &amp; Đóng</button>
+                <a class="btn" asp-action="Index">Hủy</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts{
+	<partial name="_ValidationScriptsPartial" />
+    <script>
+    (function(){
+        function bindImageUploader(inputId, dropId, previewId, max){
+            var input = document.getElementById(inputId);
+            var drop = document.getElementById(dropId);
+            var preview = document.getElementById(previewId);
+            if(!input || !drop || !preview) return;
+
+            var dt = new DataTransfer();
+
+            function render(){
+                // remove only new previews
+                preview.querySelectorAll('[data-new]')?.forEach(function(n){ n.remove(); });
+                Array.from(dt.files).forEach(function(f, idx){
+                    var url = URL.createObjectURL(f);
+                    var wrap = document.createElement('span');
+                    wrap.className = 'thumb-wrap';
+                    wrap.setAttribute('data-new','');
+                    var img = document.createElement('img');
+                    img.src = url; img.className = 'thumb'; img.onload = function(){ URL.revokeObjectURL(url); };
+                    var del = document.createElement('button');
+                    del.type = 'button'; del.className = 'thumb-del'; del.title = 'Xóa ảnh'; del.textContent = '✕';
+                    del.addEventListener('click', function(){
+                        var ndt = new DataTransfer();
+                        Array.from(dt.files).forEach(function(file, i){ if(i!==idx) ndt.items.add(file); });
+                        dt = ndt; input.files = dt.files; render();
+                    });
+                    wrap.appendChild(img); wrap.appendChild(del); preview.appendChild(wrap);
+                });
+            }
+
+            function addFiles(fileList){
+                Array.from(fileList).some(function(f){ if(dt.files.length>=max) return true; dt.items.add(f); return false; });
+                input.files = dt.files; render();
+            }
+
+            drop.addEventListener('click', function(){ input.click(); });
+            drop.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); input.click(); }});
+            input.addEventListener('change', function(){ if(this.files) addFiles(this.files); });
+            // Ensure files are posted even if we reset input.value
+            if (input.form) {
+                input.form.addEventListener('submit', function(){ input.files = dt.files; });
+            }
+            ;['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('drag'); });});
+            ;['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('drag'); });});
+            drop.addEventListener('drop', function(e){ if(e.dataTransfer?.files?.length){ addFiles(e.dataTransfer.files); }});
+        }
+        bindImageUploader('room-photos-create','room-drop-create','room-photos-preview-create',5);
+    })();
+    </script>
+}
+
+
+
+

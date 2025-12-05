@@ -1,0 +1,155 @@
+@{
+	ViewData["Title"] = "Nâng cấp tài khoản chủ phòng của bạn";
+}
+
+<div class="grid" style="gap:20px;">
+    <h1 class="title">Nâng cấp tài khoản chủ phòng của bạn</h1>
+    <div class="plans">
+        <div class="plan" onmouseover="this.classList.add('is-active')" onmouseout="this.classList.remove('is-active')">
+            <div class="plan-head">
+                <div class="muted">Chủ phòng Cơ bản</div>
+                <div class="price">99.000đ</div>
+                <div class="sub">Ưu đãi gói cơ bản</div>
+            </div>
+            <div id="detail-basic" class="perk-list">
+                <h4 style="margin:8px 0 6px;">Gói "Chủ phòng Cơ bản"</h4>
+                <p class="muted">Dành cho chủ nhà mới, quản lý 1 khu trọ.</p>
+                <ul>
+                    <li>Địa điểm: tối đa 1</li>
+                    <li>Phòng: tối đa 15</li>
+                    <li>Khách thuê: tối đa 30</li>
+                    <li>Hợp đồng: Tạo/Sửa/Xóa</li>
+                    <li>Hóa đơn tự động hằng tháng</li>
+                    <li>OCR điện/nước: 30 lượt/tháng</li>
+                    <li>Thông báo: phòng trống, HĐ sắp hết hạn</li>
+                    <li>Vi phạm/Sự cố: Có</li>
+                    <li>Cổng thông tin khách thuê: Có</li>
+                    <li>Tài khoản quản lý: 1</li>
+                    <li>Hỗ trợ: Email</li>
+                </ul>
+            </div>
+            <div class="actions"><button class="btn primary" type="button" data-open="upgrade-options" data-plan="basic">Nâng cấp ngay</button></div>
+		</div>
+        <div class="plan" onmouseover="this.classList.add('is-active')" onmouseout="if(!this.matches(':hover'))this.classList.remove('is-active')">
+            <div class="chip" style="background:#dbeafe; border:1px solid #93c5fd; color:#1e40af; font-weight:700; display:inline-block;">TIẾT KIỆM NHẤT</div>
+            <div class="plan-head">
+                <div class="muted">Chủ phòng Nâng cao</div>
+                <div class="price">499.000đ</div>
+                <div class="sub">Nhiều gói tiện ích</div>
+            </div>
+            <div id="detail-advanced" class="perk-list">
+                <h4 style="margin:8px 0 6px;">Gói "Chủ phòng Nâng cao"</h4>
+                <p class="muted">Dành cho chủ nhà quản lý nhiều khu trọ nhỏ lẻ.</p>
+                <p class="muted">Bao gồm tất cả tính năng gói Cơ bản, cộng thêm:</p>
+                <ul>
+                    <li>Địa điểm: tối đa 5</li>
+                    <li>Phòng: tối đa 100 (tổng)</li>
+                    <li>Khách thuê: tối đa 200</li>
+                    <li>OCR điện/nước: Không giới hạn</li>
+                    <li>Báo cáo & thống kê theo địa điểm</li>
+                    <li>Tài khoản quản lý: tối đa 3</li>
+                    <li>Hỗ trợ: Email & Live Chat</li>
+                </ul>
+            </div>
+            <div class="actions"><button class="btn primary" type="button" data-open="upgrade-options" data-plan="advanced">Nâng cấp ngay</button></div>
+		</div>
+        <div class="plan" style="background: linear-gradient(#e3f2ff, #ffffff);" onmouseover="this.classList.add('is-active')" onmouseout="this.classList.remove('is-active')">
+            <div class="chip" style="background:#dbeafe; border:1px solid #93c5fd; color:#1e40af; font-weight:700; display:inline-block;">TỐI ƯU NHẤT</div>
+            <div class="plan-head">
+                <div class="muted">Chủ phòng Pro</div>
+                <div class="price">899.000đ</div>
+                <div class="sub">Nhiều gói độc quyền</div>
+            </div>
+            <div id="detail-pro" class="perk-list">
+                <h4 style="margin:8px 0 6px;">Gói "Chủ phòng Pro" (Full quyền)</h4>
+                <p class="muted">Dành cho doanh nghiệp/chuỗi nhà trọ, phân quyền chi tiết.</p>
+                <p class="muted">Bao gồm tất cả tính năng gói Nâng cao, cộng thêm:</p>
+                <ul>
+                    <li>Địa điểm/Phòng/Khách thuê: Không giới hạn</li>
+                    <li>Báo cáo nâng cao: so sánh địa điểm, dự báo dòng tiền</li>
+                    <li>Phân tích bất thường</li>
+                    <li>Phân quyền theo địa điểm, tạo tài khoản quản lý riêng</li>
+                    <li>Tài khoản quản lý: Không giới hạn</li>
+                    <li>Hỗ trợ ưu tiên 24/7</li>
+                </ul>
+            </div>
+            <div class="actions"><button class="btn primary" type="button" data-open="upgrade-options" data-plan="pro">Nâng cấp ngay</button></div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal chọn thời hạn nâng cấp -->
+<div id="upgrade-options" class="modal hidden" aria-hidden="true">
+    <div class="overlay" data-close="upgrade-options"></div>
+    <div class="dialog" style="width:min(520px,92vw)">
+        <div class="dialog-header">
+            <h3 class="title" id="opt-title" style="margin:0;">Chọn gói nâng cấp</h3>
+        </div>
+        <div class="grid" style="gap:12px;">
+            <button class="btn opt" data-chosen="1m">Chủ phòng 1 tháng</button>
+            <button class="btn opt" data-chosen="6m">Chủ phòng 6 tháng</button>
+            <button class="btn opt" data-chosen="12m">Chủ phòng 1 năm</button>
+        </div>
+        <div class="form-actions even" id="upgrade-actions" style="display:none; margin-top:12px;">
+            <button class="btn primary" type="button" id="upgrade-confirm">Nâng cấp ngay</button>
+            <button class="btn" type="button" data-close="upgrade-options">Hủy</button>
+        </div>
+    </div>
+</div>
+<!-- Modal chi tiết gói nâng cấp -->
+<div id="modal-upgrade" class="modal hidden" aria-hidden="true">
+	<div class="overlay" data-close="modal-upgrade"></div>
+	<div class="dialog" style="width:min(760px,92vw)">
+		<div class="dialog-header">
+			<h3 class="title" id="upgrade-title" style="margin:0;">Chi tiết gói</h3>
+			<button class="close-btn" type="button" data-close="modal-upgrade">✕</button>
+		</div>
+		<div class="content" style="max-height:60vh; overflow:auto;">
+			<div id="plan-basic" class="upgrade-detail hidden">
+				<h4>Gói "Chủ phòng Cơ bản"</h4>
+				<p><strong>Mục tiêu</strong>: Dành cho chủ nhà mới, chỉ quản lý 1 khu nhà trọ duy nhất.</p>
+				<ul>
+					<li>Quản lý Địa điểm: Tối đa 1 địa điểm</li>
+					<li>Quản lý Phòng: Tối đa 15 phòng</li>
+					<li>Quản lý Khách thuê: Tối đa 30 khách thuê</li>
+					<li>Hợp đồng: Tạo/Sửa/Xóa</li>
+					<li>Tự động sinh Hóa đơn hàng tháng</li>
+					<li>Ghi điện/nước (OCR): Tối đa 30 lượt quét / tháng</li>
+					<li>Thông báo tự động: phòng trống, HĐ sắp hết hạn</li>
+					<li>Quản lý Vi phạm/Sự cố: Có</li>
+					<li>Cổng thông tin Khách thuê: Có</li>
+					<li>Tài khoản quản lý: 1</li>
+					<li>Hỗ trợ: Email</li>
+				</ul>
+			</div>
+			<div id="plan-advanced" class="upgrade-detail hidden">
+				<h4>Gói "Chủ phòng Nâng cao"</h4>
+				<p><strong>Mục tiêu</strong>: Dành cho chủ nhà quản lý nhiều khu trọ nhỏ lẻ.</p>
+				<p>Tất cả tính năng của gói Cơ bản, cộng thêm:</p>
+				<ul>
+					<li>Quản lý Địa điểm: Tối đa 5 địa điểm</li>
+					<li>Quản lý Phòng: Tối đa 100 phòng</li>
+					<li>Quản lý Khách thuê: Tối đa 200 khách thuê</li>
+					<li>Ghi điện/nước (OCR): Không giới hạn</li>
+					<li>Báo cáo & Thống kê: Lọc doanh thu, tỷ lệ lấp đầy theo địa điểm</li>
+					<li>Tài khoản quản lý: Lên đến 3 tài khoản</li>
+					<li>Hỗ trợ: Email & Live Chat</li>
+				</ul>
+			</div>
+			<div id="plan-pro" class="upgrade-detail hidden">
+				<h4>Gói "Chủ phòng Pro" (Full Quyền)</h4>
+				<p><strong>Mục tiêu</strong>: Dành cho doanh nghiệp/chuỗi nhà trọ, cần quản lý tập trung và phân quyền chi tiết.</p>
+				<p>Tất cả tính năng của gói Nâng cao, cộng thêm:</p>
+				<ul>
+					<li>Quản lý Địa điểm/Phòng/Khách thuê: Không giới hạn</li>
+					<li>Báo cáo nâng cao: So sánh địa điểm, dự báo dòng tiền, phân tích bất thường</li>
+					<li>Phân quyền chi tiết theo địa điểm; tạo tài khoản quản lý riêng theo nơi</li>
+					<li>Tài khoản quản lý: Không giới hạn</li>
+					<li>Hỗ trợ: Ưu tiên 24/7 (Priority)</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>
+
+

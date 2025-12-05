@@ -1,0 +1,102 @@
+@model QLPT.Models.AccountViewModel
+@{
+	ViewData["Title"] = "Tài khoản";
+}
+
+<div class="profile wrap-narrow">
+    <div class="card profile-card">
+        <div class="profile-header">
+            @{ var us = QLPT.Utils.SessionExtensions.Get<QLPT.Models.UserSession>(Context.Session, "user"); var letter = (us?.Username ?? "U").Substring(0,1).ToUpper(); var avatarUrl = ViewBag.AvatarUrl as string; }
+            @if (!string.IsNullOrWhiteSpace(avatarUrl))
+            {
+                <img src="@avatarUrl" alt="avatar" class="avatar-lg" style="object-fit:cover;" />
+            }
+            else
+            {
+                <div class="avatar-lg">@letter</div>
+            }
+            <div>
+                <h2 class="title" style="margin:0;">Cài đặt Tài khoản</h2>
+                <div class="muted">Thay đổi ảnh</div>
+            </div>
+            <div class="grow"></div>
+            <label class="btn" style="cursor:pointer;">
+                Tải ảnh
+                <input type="file" name="Avatar" form="account-form" style="display:none;" />
+            </label>
+        </div>
+        @if (ViewBag.Saved == true)
+        {
+            <div class="alert warn" style="background:#ecfeff;border-color:#a5f3fc;color:#065f46;">Đã lưu thay đổi.</div>
+        }
+        <form id="account-form" class="form" asp-action="Account" method="post" enctype="multipart/form-data">
+            <div class="section">
+                <div class="section-title">Thông tin cá nhân</div>
+                <div class="grid two-cols">
+                    <div class="field">
+                        <label>Tên hiển thị</label>
+                        <div class="control"><span class="icon">👤</span><input asp-for="DisplayName" placeholder="Tên hiển thị" /></div>
+                    </div>
+                    <div class="field">
+                        <label>Email</label>
+                        <div class="control"><span class="icon">📧</span><input asp-for="Email" type="email" placeholder="you@example.com" pattern=".*@@.*" title="Email phải chứa ký tự @@" /></div>
+                        <div class="chip yellow">Chưa xác minh</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Thông tin liên hệ</div>
+                <div class="grid two-cols">
+                    <div class="field">
+                        <label>Email</label>
+                        <div class="control"><span class="icon">📧</span><input type="email" placeholder="you@example.com" pattern=".*@@.*" title="Email phải chứa ký tự @@" /></div>
+                    </div>
+                    <div class="field">
+                        <label>&nbsp;</label>
+                        <div class="form-actions"><button class="btn" type="button">Gửi xác nhận email</button></div>
+                    </div>
+                </div>
+                <div class="grid two-cols">
+                    <div class="field">
+                        <label>Số điện thoại</label>
+                        <div class="control"><span class="icon">📞</span><input asp-for="Phone" placeholder="09xxxxxxxx" /></div>
+                    </div>
+                    <div class="field">
+                        <label>&nbsp;</label>
+                        <div class="form-actions"><button class="btn" type="button">Xác minh số điện thoại</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Đổi mật khẩu</div>
+                <div class="grid two-cols">
+                    <div class="field">
+                        <label>Mật khẩu hiện tại</label>
+                        <div class="control"><span class="icon">🔒</span><input asp-for="CurrentPassword" type="password" placeholder="Nhập mật khẩu hiện tại" /></div>
+                    </div>
+                    <div class="field">
+                        <label>Mật khẩu mới</label>
+                        <div class="control"><span class="icon">🔑</span><input asp-for="NewPassword" type="password" placeholder="Nhập mật khẩu mới" /></div>
+                    </div>
+                    <div class="field">
+                        <label>Xác nhận mật khẩu mới</label>
+                        <div class="control"><span class="icon">✅</span><input asp-for="ConfirmNewPassword" type="password" placeholder="Nhập lại mật khẩu mới" /></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-actions">
+                <button class="btn primary" type="submit">Lưu thay đổi</button>
+                <a class="btn" asp-controller="Home" asp-action="Index">Huỷ</a>
+            </div>
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert warn">@string.Join("; ", ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage))</div>
+            }
+        </form>
+    </div>
+</div>
+
+

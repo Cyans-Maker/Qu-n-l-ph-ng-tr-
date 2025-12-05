@@ -1,0 +1,159 @@
+@model IEnumerable<QLPT.Models.Room>
+@{
+    ViewData["Title"] = "Quản lý Phòng";
+    ViewBag.HideFooter = true;
+}
+
+<div class="grid" style="gap:20px;">
+    <div class="grid" style="grid-template-columns: 1fr auto; gap: 12px; align-items: center;">
+        <h1 class="title">Quản lý Phòng</h1>
+        @{
+            var us = Context.Session.Get<QLPT.Models.UserSession>("user");
+            var role = Context.Session.Get<string>("role");
+        }
+        @if (role == "Admin" || role == "Landlord")
+        {
+            <a class="btn primary" asp-action="Create">Thêm phòng mới</a>
+        }
+    </div>
+
+	<div class="card">
+		<div class="alert warn">
+			<span>🔔</span>
+			<div>5 Hợp đồng sắp hết hạn trong 30 ngày tới!</div>
+		</div>
+	</div>
+
+    @if (TempData["rent_error"] != null)
+    {
+        <div class="alert error" style="margin-top:10px;">
+            <span>⚠️</span>
+            <div>@TempData["rent_error"]</div>
+        </div>
+    }
+
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Mã phòng</th>
+                <th>Tên phòng</th>
+                <th>Chủ phòng</th>
+				<th>Trạng thái</th>
+				<th>Giá thuê / tháng</th>
+				<th style="width:220px"></th>
+			</tr>
+		</thead>
+		<tbody>
+		@foreach (var r in Model)
+		{
+			<tr>
+				<td>@r.Code</td>
+                <td>@r.Name</td>
+                <td>@(string.IsNullOrWhiteSpace(r.OwnerDisplayName) ? "—" : r.OwnerDisplayName)</td>
+				<td>
+                    @if (r.IsActive)
+					{
+						<span class="badge-soft badge-green">Đã thuê</span>
+					}
+					else
+					{
+                        if (r.PendingRequest)
+                        {
+                            <span class="badge-soft badge-yellow">Chờ phê duyệt</span>
+                        }
+                        else
+                        {
+                            <span class="badge-soft badge-gray">Trống</span>
+                        }
+					}
+				</td>
+				<td>@String.Format("{0:N0}đ", r.BaseMonthlyRent)</td>
+                <td class="btn-row">
+					@if (role == "Admin")
+                    {
+						<a class="btn primary" asp-controller="Contracts" asp-action="Create" asp-route-roomId="@r.Id">Thuê phòng</a>
+						<a class="btn edit" style="margin-left:10px;" asp-action="Edit" asp-route-id="@r.Id">Sửa</a>
+						<a class="btn danger" style="margin-left:10px;" asp-action="Delete" asp-route-id="@r.Id" data-confirm="@($"Bạn có muốn xóa phòng này không [{r.Code}]?")">Xóa</a>
+                    }
+                    else
+                    {
+						@* Khách (Tenant): giữ nút Thuê phòng nhưng vô hiệu hóa *@
+                        if (role == "Tenant")
+                        {
+                            if (!r.IsActive && !r.PendingRequest)
+                            {
+                                <button class="btn primary" type="button" data-open="rent-modal" data-room-id="@r.Id" data-room-code="@r.Code" data-room-name="@r.Name" data-price="@r.BaseMonthlyRent">Thuê phòng</button>
+                            }
+                            if (!r.PendingRequest)
+                            {
+                                <a class="btn" asp-action="Details" asp-route-id="@r.Id">Xem</a>
+                            }
+                        }
+                        else if (role == "Landlord")
+                        {
+                            @* Chủ phòng: Sửa/Xóa, ẩn Xem và ẩn Thuê *@
+							<a class="btn edit" asp-action="Edit" asp-route-id="@r.Id">Sửa</a>
+                            <a class="btn danger" style="margin-left:10px;" asp-action="Delete" asp-route-id="@r.Id" data-confirm="@($"Bạn có muốn xóa phòng này không [{r.Code}]?")">Xóa</a>
+                        }
+                        else
+                        {
+                            <a class="btn" asp-action="Details" asp-route-id="@r.Id">Xem</a>
+                        }
+                    }
+                </td>
+			</tr>
+		}
+		</tbody>
+	</table>
+</div>
+
+<!-- Modal: Gửi yêu cầu thuê (dùng chung) -->
+<div id="rent-modal" class="modal hidden" aria-hidden="true">
+    <div class="overlay" data-close="rent-modal"></div>
+    <div class="dialog" style="width:min(520px,92vw)">
+        <div class="dialog-header">
+            <h3 class="title" style="margin:0;">Gửi yêu cầu Thuê phòng</h3>
+            <button class="close-btn" type="button" data-close="rent-modal">✕</button>
+        </div>
+        <form class="form" asp-controller="Rooms" asp-action="RequestRent" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="roomId" id="rent-room-id" />
+            <div class="field"><label>Giá thuê</label><div class="control"><input id="rent-price" readonly /></div></div>
+            <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="field"><label>Mã phòng</label><div class="control"><input id="rent-room-code" readonly /></div></div>
+                <div class="field"><label>Tên phòng</label><div class="control"><input id="rent-room-name" readonly /></div></div>
+            </div>
+            <div class="field"><label>Họ tên</label><div class="control"><span class="icon">👤</span><input name="fullName" placeholder="Họ tên" required /></div></div>
+            <div class="field"><label>Số điện thoại</label><div class="control"><span class="icon">📞</span><input name="phone" placeholder="Số điện thoại" required /></div></div>
+            <div class="field"><label>Email</label><div class="control"><span class="icon">📧</span><input name="email" type="email" placeholder="Email" required pattern=".*@@.*" title="Email phải chứa ký tự @@" /></div></div>
+            <div class="field"><label>CCCD</label><div class="control"><span class="icon">🪪</span><input name="nationalId" placeholder="Số CCCD" required pattern="^\d{9,12}$" inputmode="numeric" title="CCCD/CMND chỉ gồm số (9-12 chữ số)" /></div></div>
+            <div class="field"><label>Ảnh đính kèm (CMND/CCCD, giấy tờ...) tối đa 6 ảnh</label>
+                <div class="control"><input type="file" name="attachments" accept="image/*" multiple required /></div>
+            </div>
+            <div class="field">
+                <label>Thêm người</label>
+                <details class="collapse">
+                    <summary>Thêm người ở cùng (nếu có)</summary>
+                    <div class="collapse-body">
+                        <select class="select-multi" name="coTenants" multiple>
+                            @{
+                                var allTenants = Context.RequestServices.GetService<QLPT.Data.QlptDbContext>()!.UserAccounts.Where(u => u.Role == QLPT.Models.UserRole.Tenant).OrderBy(u => u.Username).ToList();
+                                foreach (var t in allTenants)
+                                {
+                                    <option value="@t.Id">@t.Username (@t.Email)</option>
+                                }
+                            }
+                        </select>
+                        <div class="help-small" style="margin-top:6px;">Giữ Ctrl/Cmd để chọn nhiều người. Bỏ qua nếu không có.</div>
+                    </div>
+                </details>
+            </div>
+            <div class="field"><label>Lời nhắn (tuỳ chọn)</label><div class="control"><textarea name="note" rows="2" placeholder="Tin nhắn gửi chủ phòng..."></textarea></div></div>
+            <div class="form-actions even">
+                <button class="btn" type="button" data-close="rent-modal">Hủy</button>
+                <button class="btn primary" type="submit">Gửi yêu cầu</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+

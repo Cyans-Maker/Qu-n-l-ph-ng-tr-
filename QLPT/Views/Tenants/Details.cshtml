@@ -1,0 +1,63 @@
+@model QLPT.Models.Tenant
+@{
+    ViewData["Title"] = "Xem khách thuê";
+    List<string> files = new();
+    if (!string.IsNullOrWhiteSpace(Model.RequestFilesJson))
+    {
+        try { files = System.Text.Json.JsonSerializer.Deserialize<List<string>>(Model.RequestFilesJson) ?? new List<string>(); }
+        catch { files = new List<string>(); }
+    }
+    List<int> coIds = new();
+    if (!string.IsNullOrWhiteSpace(Model.CoTenantIdsJson))
+    {
+        try { coIds = System.Text.Json.JsonSerializer.Deserialize<List<int>>(Model.CoTenantIdsJson) ?? new List<int>(); }
+        catch { coIds = new List<int>(); }
+    }
+}
+
+<div class="grid" style="gap:20px; max-width:960px;">
+    <h1 class="title">Thông tin khách thuê</h1>
+    <div class="card">
+        <div class="grid" style="grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="field"><label>Họ tên</label><div class="control"><input value="@Model.FullName" readonly /></div></div>
+            <div class="field"><label>Email</label><div class="control"><input value="@Model.Email" readonly /></div></div>
+            <div class="field"><label>Điện thoại</label><div class="control"><input value="@Model.Phone" readonly /></div></div>
+            <div class="field"><label>CCCD</label><div class="control"><input value="@Model.NationalId" readonly /></div></div>
+            <div class="field"><label>Phòng yêu cầu</label><div class="control"><input value="@Model.RequestedRoomId" readonly /></div></div>
+            <div class="field"><label>Ghi chú</label><div class="control"><textarea rows="2" readonly>@Model.Note</textarea></div></div>
+        </div>
+
+        <div class="field">
+            <label>Ảnh đính kèm</label>
+            <div class="thumbs">
+                @foreach(var f in files){ <span class="thumb-wrap"><img class="thumb" src="@f" /></span> }
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Những ai ở chung phòng (nếu có)</label>
+            @{
+                var names = ViewBag.CoTenantNames as IEnumerable<string> ?? Enumerable.Empty<string>();
+            }
+            @if (!names.Any())
+            {
+                <div class="muted">Không có người ở cùng</div>
+            }
+            else
+            {
+                <ul>
+                    @foreach (var n in names)
+                    {
+                        <li>@n</li>
+                    }
+                </ul>
+            }
+        </div>
+
+        <div class="form-actions">
+            <a class="btn" asp-action="Index">Quay lại</a>
+        </div>
+    </div>
+</div>
+
+

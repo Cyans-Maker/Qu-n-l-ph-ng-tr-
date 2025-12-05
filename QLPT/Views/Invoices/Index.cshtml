@@ -1,0 +1,51 @@
+@model IEnumerable<QLPT.Models.Invoice>
+@{
+    ViewData["Title"] = "Hóa đơn";
+    ViewBag.HideFooter = true;
+}
+
+<div class="grid" style="gap:20px;">
+    <h1 class="title">Hóa đơn</h1>
+    <table class="table" id="invoicesTable">
+        <thead>
+            <tr>
+                <th>Phòng</th>
+                <th>Tháng</th>
+                <th>Tiền phòng</th>
+                <th>Điện</th>
+                <th>Nước</th>
+                <th>Tổng</th>
+                <th>Ngày tạo</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var i in Model)
+        {
+            <tr>
+                <td>@i.Room?.Code</td>
+                <td>@i.BillingMonth/@i.BillingYear</td>
+                <td>@String.Format("{0:N0}đ", i.RentAmount)</td>
+                <td>@i.ElectricityUsed kWh - @String.Format("{0:N0}đ", i.ElectricityAmount)</td>
+                <td>@i.WaterUsed m³ - @String.Format("{0:N0}đ", i.WaterAmount)</td>
+                <td><strong>@String.Format("{0:N0}đ", i.TotalAmount)</strong></td>
+                <td>@i.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                <td style="text-align:right; white-space:nowrap;">
+                    @{ var role = Context.Session.Get<string>("role"); }
+                    @if (string.Equals(role, QLPT.Models.UserRole.Landlord.ToString(), StringComparison.OrdinalIgnoreCase) || string.Equals(role, QLPT.Models.UserRole.Admin.ToString(), StringComparison.OrdinalIgnoreCase))
+                    {
+                        <a class="btn" asp-action="Edit" asp-route-id="@i.Id">Sửa</a>
+                        <a class="btn danger" asp-action="Delete" asp-route-id="@i.Id" onclick="return confirm('Bạn có muốn xóa hóa đơn này không?');">Xóa</a>
+                    }
+                    else
+                    {
+                        <a class="btn" asp-action="Details" asp-route-id="@i.Id">Xem</a>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+

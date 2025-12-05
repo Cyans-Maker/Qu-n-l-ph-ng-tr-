@@ -1,0 +1,16 @@
+@{
+	ViewData["Title"] = "Access Denied";
+}
+
+<div class="card" style="max-width:640px;margin:48px auto;padding:24px;text-align:center;">
+	<h2>Không có quyền truy cập</h2>
+	<p>Bạn không có quyền thực hiện thao tác này.</p>
+	@if (!string.IsNullOrWhiteSpace(ViewBag.ReturnUrl as string))
+	{
+		<a class="btn" href="@ViewBag.ReturnUrl">Quay lại</a>
+	}
+	<a class="btn primary" href="@Url.Action("Index", "Home")" style="margin-left:8px;">Về trang chủ</a>
+</div>
+
+
+

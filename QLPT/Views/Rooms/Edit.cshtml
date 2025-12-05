@@ -1,0 +1,163 @@
+@model QLPT.Models.Room
+@{
+    ViewData["Title"] = "Sửa phòng";
+    ViewBag.HideFooter = true;
+}
+
+<div class="grid" style="gap:20px; max-width:960px; padding-bottom:80px;">
+    <h1 class="title">Sửa phòng</h1>
+    <div class="card">
+        <form class="form" asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+			<input type="hidden" asp-for="Id" />
+			<div class="field">
+				<label for="Code">Mã phòng</label>
+				<div class="control"><input asp-for="Code" /></div>
+				<span asp-validation-for="Code" class="muted"></span>
+			</div>
+			<div class="field">
+				<label for="Name">Tên phòng</label>
+				<div class="control"><input asp-for="Name" /></div>
+			</div>
+			<div class="field">
+				<label for="AreaSquareMeters">Diện tích (m²)</label>
+				<div class="control"><input asp-for="AreaSquareMeters" type="number" step="0.1" /></div>
+			</div>
+            <div class="field">
+                <label for="BaseMonthlyRent">Giá thuê cơ bản</label>
+                <div class="control"><input asp-for="BaseMonthlyRent" /></div>
+            </div>
+            <div class="field">
+                <label for="IsActive">Trạng thái</label>
+                <div class="control">
+                    @if (Model.IsActive || Model.PendingRequest)
+                    {
+                        <select asp-for="IsActive" disabled>
+                            <option value="true">Đã thuê</option>
+                            <option value="false">Trống</option>
+                        </select>
+                        <input type="hidden" name="IsActive" value="@Model.IsActive.ToString().ToLower()" />
+                        <div class="help-small">Trạng thái bị khóa vì phòng đã có khách hoặc đang chờ phê duyệt. Xóa khách thuê để mở lại.</div>
+                    }
+                    else
+                    {
+                        <select asp-for="IsActive">
+                            <option value="true">Đã thuê</option>
+                            <option value="false">Trống</option>
+                        </select>
+                    }
+                </div>
+            </div>
+            <div class="field">
+                <label>Hình ảnh phòng (Tối đa 5 ảnh)</label>
+                <div id="room-drop-edit" class="uploader" tabindex="0">
+                    <div class="hint">📷 Kéo & thả ảnh vào đây hoặc bấm để chọn</div>
+                    <input id="room-photos-edit" name="photos" type="file" accept="image/*" multiple hidden />
+                </div>
+                <div id="room-photos-preview-edit" class="thumbs">
+                    @{
+                        var pics = new List<string>();
+                        if (!string.IsNullOrWhiteSpace(Model.PhotoPaths))
+                        {
+                            try { pics = System.Text.Json.JsonSerializer.Deserialize<List<string>>(Model.PhotoPaths) ?? new List<string>(); }
+                            catch { pics = new List<string>(); }
+                        }
+                        if (pics.Count > 0)
+                        {
+                            foreach (var p in pics)
+                            {
+                                <span class="thumb-wrap" data-path="@p">
+                                    <img src="@p" class="thumb" />
+                                    <button type="button" class="thumb-del" data-photo="@p" title="Xóa ảnh">✕</button>
+                                </span>
+                            }
+                        }
+                        else
+                        {
+                            <div class="help-small">Chưa có hình ảnh nào được lưu cho phòng này.</div>
+                        }
+                    }
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Ghi chú</label>
+                <div class="control">
+                    <textarea name="notes" rows="3" placeholder="Nhập các ghi chú về tiện ích, nội thất...">@Model.Notes</textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn primary" type="submit">Lưu</button>
+                <a class="btn" asp-action="Index">Hủy</a>
+            </div>
+		</form>
+	</div>
+</div>
+
+@section Scripts{
+	<partial name="_ValidationScriptsPartial" />
+    <script>
+    (function(){
+        function bindImageUploader(inputId, dropId, previewId, max){
+            var input = document.getElementById(inputId);
+            var drop = document.getElementById(dropId);
+            var preview = document.getElementById(previewId);
+            if(!input || !drop || !preview) return;
+            var dt = new DataTransfer();
+            function render(){
+                // remove previews created in this session
+                preview.querySelectorAll('[data-new]')?.forEach(function(n){ n.remove(); });
+                Array.from(dt.files).forEach(function(f, idx){
+                    var url = URL.createObjectURL(f);
+                    var wrap = document.createElement('span');
+                    wrap.className = 'thumb-wrap';
+                    wrap.setAttribute('data-new','');
+                    var img = document.createElement('img');
+                    img.src = url; img.className = 'thumb'; img.onload = function(){ URL.revokeObjectURL(url); };
+                    var del = document.createElement('button');
+                    del.type = 'button'; del.className = 'thumb-del'; del.title = 'Xóa ảnh'; del.textContent = '✕';
+                    del.addEventListener('click', function(){
+                        var ndt = new DataTransfer();
+                        Array.from(dt.files).forEach(function(file, i){ if(i!==idx) ndt.items.add(file); });
+                        dt = ndt; input.files = dt.files; render();
+                    });
+                    wrap.appendChild(img); wrap.appendChild(del); preview.appendChild(wrap);
+                });
+            }
+            function addFiles(files){
+                Array.from(files).some(function(f){ if(preview.querySelectorAll('.thumb-wrap').length >= max) return true; dt.items.add(f); return false; });
+                input.files = dt.files; render();
+            }
+            drop.addEventListener('click', function(){ input.click(); });
+            drop.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); input.click(); }});
+            input.addEventListener('change', function(){ if(this.files) addFiles(this.files); });
+            if (input.form) {
+                input.form.addEventListener('submit', function(){ input.files = dt.files; });
+            }
+            ;['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('drag'); });});
+            ;['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('drag'); });});
+            drop.addEventListener('drop', function(e){ if(e.dataTransfer?.files?.length){ addFiles(e.dataTransfer.files); }});
+        }
+        bindImageUploader('room-photos-edit','room-drop-edit','room-photos-preview-edit',5);
+
+        // Delete photo handler
+        document.getElementById('room-photos-preview-edit')?.addEventListener('click', async function(e){
+            var btn = e.target.closest('.thumb-del');
+            if (!btn) return;
+            var path = btn.getAttribute('data-photo');
+            if (!path) return;
+            try {
+                await fetch('@Url.Action("DeletePhoto","Rooms")', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `id=@Model.Id&path=${encodeURIComponent(path)}`
+                });
+                var wrap = btn.closest('.thumb-wrap');
+                if (wrap) wrap.remove();
+            } catch(_) {}
+        });
+    })();
+    </script>
+}
+
+

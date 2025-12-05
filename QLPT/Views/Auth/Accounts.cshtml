@@ -1,0 +1,163 @@
+@model IEnumerable<QLPT.Models.UserAccount>
+@{
+    ViewData["Title"] = "Quản lý tài khoản";
+}
+
+<div class="grid" style="gap:20px;">
+    <div class="grid" style="grid-template-columns: 1fr auto; gap: 12px; align-items: center;">
+        <h1 class="title">Quản lý tài khoản</h1>
+    </div>
+
+    <div class="table-container">
+    <table class="table accounts-table">
+        <thead>
+            <tr>
+                <th>STT</th>
+                <th>ID</th>
+                <th>Tên đăng nhập</th>
+                <th>Vai trò</th>
+                <th>Email</th>
+                <th>Điện thoại</th>
+                <th>Tham gia</th>
+                <th>Trạng thái</th>
+                <th style="width:260px"></th>
+            </tr>
+        </thead>
+        <tbody>
+        @{ var stt = 0; }
+        @foreach (var u in Model)
+        {
+            <tr id="acct-@u.Id">
+                <td>@(++stt)</td>
+                @{ var code = 1000 + ((u.Id * 7919) % 9000); }
+                <td>@code.ToString("0000")</td>
+                <td>@u.Username</td>
+                <td>
+                    @{
+                        string roleLabel = u.Role.ToString();
+                        switch (u.Role)
+                        {
+                            case QLPT.Models.UserRole.Landlord:
+                                roleLabel = "Chủ phòng"; break;
+                            case QLPT.Models.UserRole.Tenant:
+                                roleLabel = "Người thuê"; break;
+                            case QLPT.Models.UserRole.Admin:
+                                roleLabel = "Admin"; break;
+                        }
+                    }
+                    @roleLabel
+                </td>
+                <td>@u.Email</td>
+                <td>@u.Phone</td>
+                <td>@u.CreatedAtUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                <td>
+                    @{ DateTime? last = u.LastSeenUtc; bool isOnline = last.HasValue && (DateTime.UtcNow - last.Value).TotalMinutes < 5; }
+                    @if (isOnline)
+                    {
+                        <span class="badge-green badge-soft">Online</span>
+                    }
+                    else
+                    {
+                        <span class="badge-gray badge-soft">Offline</span>
+                    }
+                </td>
+                <td>
+                    <div class="accounts-actions">
+                        <button class="btn edit" type="button" data-account-edit data-id="@u.Id" data-username="@u.Username" data-role="@u.Role" data-email="@u.Email" data-phone="@u.Phone">Edit</button>
+                        <form asp-action="DeleteAccount" method="post" data-confirm="Bạn có muốn xóa tài khoản này không?">
+                            <input type="hidden" name="id" value="@u.Id" />
+                            <button class="btn danger" type="submit">Xóa</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    </div>
+</div>
+
+<!-- Modal: Chỉnh sửa tài khoản -->
+<div id="account-edit-modal" class="modal hidden" aria-hidden="true">
+    <div class="overlay" data-close="account-edit-modal"></div>
+    <div class="dialog" style="width:min(680px,92vw)">
+        <div class="dialog-header">
+            <h3 class="title" style="margin:0;">Chỉnh sửa tài khoản</h3>
+            <button class="close-btn" type="button" data-close="account-edit-modal">✕</button>
+        </div>
+        @if (TempData["Err"] != null)
+        {
+            <div class="alert error" style="margin-bottom:10px;">
+                <span>⚠️</span>
+                <div>@TempData["Err"]</div>
+            </div>
+        }
+        <form id="acct-edit-form" class="form" asp-action="UpdateAccount" method="post">
+            <input type="hidden" name="id" id="acct-id" />
+            <div class="grid" style="grid-template-columns: 2fr 1fr; gap:16px; align-items:start;">
+                <div class="grid" style="gap:10px;">
+                    <div class="field">
+                        <label>Tên đăng nhập</label>
+                        <div class="control">
+                            <span class="icon">👤</span>
+                            <input id="acct-username" name="username" type="text" placeholder="Tên đăng nhập" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Email</label>
+                        <div class="control">
+                            <span class="icon">📧</span>
+                            <input id="acct-email" name="email" type="email" placeholder="Email" pattern=".*@@.*" title="Email phải chứa ký tự @@" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Điện thoại</label>
+                        <div class="control">
+                            <span class="icon">📞</span>
+                            <input id="acct-phone" name="phone" type="tel" placeholder="Điện thoại" />
+                        </div>
+                    </div>
+                </div>
+                <div class="field" style="margin-top:2px;">
+                    <label>Vai trò</label>
+                    <div class="card" style="padding:0;">
+                        <label class="role-option">
+                            <input type="radio" name="role" value="Landlord">
+                            <span class="dot" style="background:#3b82f6"></span>
+                            <span>Chủ phòng</span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="Tenant">
+                            <span class="dot" style="background:#f59e0b"></span>
+                            <span>Người thuê</span>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="Admin">
+                            <span class="dot" style="background:#ef4444"></span>
+                            <span>Admin</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-actions" style="justify-content:flex-end; margin-top:10px;">
+                <button class="btn" type="button" data-close="account-edit-modal">Hủy</button>
+                <button class="btn edit" type="submit">Lưu thay đổi</button>
+            </div>
+        </form>
+        <form id="acct-pass-form" class="form" asp-action="AdminSetPassword" method="post" style="margin-top:8px;">
+            <input type="hidden" name="id" id="pwd-id" />
+            <div class="grid" style="grid-template-columns:1fr auto; gap:10px; align-items:end;">
+                <div class="field">
+                    <label>Mật khẩu mới</label>
+                    <div class="control">
+                        <span class="icon">🔑</span>
+                        <input id="acct-newpwd" name="newPassword" type="password" placeholder="Mật khẩu mới" />
+                    </div>
+                </div>
+                <div class="form-actions"><button class="btn" type="submit">Đặt mật khẩu</button></div>
+            </div>
+        </form>
+    </div>
+</div>
+
+

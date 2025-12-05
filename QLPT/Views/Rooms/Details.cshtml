@@ -1,0 +1,102 @@
+@model QLPT.Models.Room
+@{
+    ViewData["Title"] = $"Chi tiết Phòng {Model.Code}";
+    ViewBag.HideFooter = true;
+    var photos = new List<string>();
+    if (!string.IsNullOrWhiteSpace(Model.PhotoPaths))
+    {
+        try { photos = System.Text.Json.JsonSerializer.Deserialize<List<string>>(Model.PhotoPaths) ?? new List<string>(); }
+        catch { photos = new List<string>(); }
+    }
+    var ver = (Model.PhotoPaths ?? string.Empty).GetHashCode();
+}
+
+<div class="grid" style="gap:20px; grid-template-columns: 2fr 1fr; align-items:start;">
+    <div class="card" style="padding:0; overflow:hidden;">
+        <div class="room-hero">
+            <button class="nav-arrow left" type="button" aria-label="Prev" title="Trước">‹</button>
+            <img id="hero" src="@((photos.FirstOrDefault() ?? "/favicon.ico") + "?v=" + ver)" alt="room" />
+            <button class="nav-arrow right" type="button" aria-label="Next" title="Sau">›</button>
+        </div>
+        @if (photos.Count >= 1)
+        {
+            <div class="thumbs" id="gallery" style="padding:12px;">
+                @for (int i = 0; i < photos.Count; i++)
+                {
+                    <img class="thumb @(i==0?"is-active":"")" data-src="@photos[i]?v=@ver" src="@photos[i]?v=@ver" alt="p@i" />
+                }
+            </div>
+        }
+
+        <div class="section" style="padding:16px;">
+            <h2 style="margin:0 0 6px;">@Model.Name (@Model.Code)</h2>
+            <div class="muted">Diện tích: @Model.AreaSquareMeters m²</div>
+            <div class="price" style="font-size:24px; font-weight:800; margin-top:8px;">@String.Format("{0:N0}đ/tháng", Model.BaseMonthlyRent)</div>
+        </div>
+
+        <div class="section" style="padding:16px;">
+            <h3 style="margin:0 0 10px;">Mô tả chi tiết</h3>
+            <div class="muted">@(!string.IsNullOrWhiteSpace(Model.Notes) ? Model.Notes : "Chưa có ghi chú.")</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-top:0;">Thông tin cơ bản</h3>
+        <ul style="list-style:none; padding:0; margin:0; display:grid; gap:6px;">
+            <li>Trạng thái: @(Model.IsActive ? "Đã thuê" : "Trống")</li>
+            <li>Mã phòng: @Model.Code</li>
+            <li>Diện tích: @Model.AreaSquareMeters m²</li>
+        </ul>
+        <div class="form-actions" style="margin-top:12px; gap:10px;">
+            <a class="btn" asp-action="Index">Quay lại</a>
+        </div>
+    </div>
+</div>
+
+<!-- Modal thuê phòng đã dời ra danh sách phòng -->
+
+@section Scripts{
+<script>
+(function(){
+  var hero = document.getElementById('hero');
+  var gal = document.getElementById('gallery');
+  var left = document.querySelector('.room-hero .nav-arrow.left');
+  var right = document.querySelector('.room-hero .nav-arrow.right');
+  if (!hero || !gal) return;
+
+  function allThumbs(){ return Array.from(gal.querySelectorAll('img[data-src]')); }
+  function setActive(idx){
+    var thumbs = allThumbs();
+    if (thumbs.length === 0) return;
+    idx = (idx + thumbs.length) % thumbs.length;
+    var img = thumbs[idx];
+    hero.src = img.getAttribute('data-src');
+    thumbs.forEach(function(i){ i.classList.remove('is-active'); });
+    img.classList.add('is-active');
+  }
+
+  gal.addEventListener('click', function(e){
+    var img = e.target.closest('img[data-src]');
+    if(!img) return;
+    hero.src = img.getAttribute('data-src');
+    allThumbs().forEach(function(i){ i.classList.remove('is-active'); });
+    img.classList.add('is-active');
+  });
+
+  function currentIndex(){
+    return allThumbs().findIndex(function(i){ return i.classList.contains('is-active'); });
+  }
+
+  left?.addEventListener('click', function(){ setActive(currentIndex()-1); });
+  right?.addEventListener('click', function(){ setActive(currentIndex()+1); });
+
+  // keyboard arrows
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft') setActive(currentIndex()-1);
+    if (e.key === 'ArrowRight') setActive(currentIndex()+1);
+  });
+})();
+</script>
+}
+
+
